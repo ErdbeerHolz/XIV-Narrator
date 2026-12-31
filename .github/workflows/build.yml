@@ -1,0 +1,24 @@
+name: build
+on: { push: { branches: [main] }, workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - shell: pwsh
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          Invoke-WebRequest https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile d.zip
+          Expand-Archive d.zip "$env:APPDATA\XIVLauncher\addon\Hooks\dev"
+          dotnet build XivNarrator.csproj -c Release
+          $zip = (Get-ChildItem bin -Recurse -Filter latest.zip | Select-Object -First 1).FullName
+          $m = Get-ChildItem bin -Recurse -Filter XivNarrator.json | Select-Object -First 1 | Get-Content -Raw | ConvertFrom-Json
+          $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/latest/download/latest.zip"
+          foreach ($k in 'DownloadLinkInstall','DownloadLinkUpdate','DownloadLinkTesting') { $m | Add-Member $k $url -Force }
+          $m | ConvertTo-Json -AsArray | Set-Content repo.json
+          gh release create "build-$env:GITHUB_RUN_NUMBER" $zip repo.json --title "Build $env:GITHUB_RUN_NUMBER" --notes "Automated build"
