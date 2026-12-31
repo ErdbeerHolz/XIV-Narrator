@@ -2,10 +2,10 @@
 Windows only. Commands: /narrator, /narrator stop, /narrator toggle
 
 ## Install through a custom repository
-1. Create a PUBLIC GitHub repository and upload these files, keeping `.github/workflows/build.yml` at that path.
+1. Upload these files to https://github.com/ErdbeerHolz/XIV-Narrator (it must be PUBLIC), keeping `.github/workflows/build.yml` at that path.
 2. Open the Actions tab and wait for "build" to go green (or run it manually).
 3. In game: /xlsettings > Experimental > Custom Plugin Repositories, add
-   https://github.com/YOURNAME/YOURREPO/releases/latest/download/repo.json
+   https://github.com/ErdbeerHolz/XIV-Narrator/releases/latest/download/repo.json
    Click +, then Save.
 4. /xlplugins > search "XIV Narrator" > Install.
 
