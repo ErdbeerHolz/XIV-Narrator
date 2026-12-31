@@ -1,0 +1,7 @@
+{
+  "Author": "You",
+  "Name": "XIV Narrator",
+  "Punchline": "Reads NPC dialogue, cutscenes and chat aloud.",
+  "Description": "English text-to-speech using Windows voices. Open settings with /narrator.",
+  "ApplicableVersion": "any"
+}
